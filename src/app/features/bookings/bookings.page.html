@@ -1,0 +1,36 @@
+<section class="bookings-page">
+  <header>
+    <div>
+      <h1>Minhas reservas</h1>
+      <p>
+        Usuario: <strong>{{ user()?.user?.name ?? 'Nao identificado' }}</strong>
+      </p>
+    </div>
+    <button type="button" (click)="logout()">Sair</button>
+  </header>
+
+  @if (isLoading()) {
+    <p class="status">Carregando reservas...</p>
+  } @else if (errorMessage(); as message) {
+    <div class="error-box">
+      <p>{{ message }}</p>
+      <button type="button" (click)="loadBookings()">Tentar novamente</button>
+    </div>
+  } @else if (bookings().length === 0) {
+    <p class="status">Nenhuma reserva encontrada.</p>
+  } @else {
+    <ul>
+      @for (booking of bookings(); track booking.bookingId) {
+        <li>
+          <p><strong>ID:</strong> {{ booking.bookingId }}</p>
+          <p><strong>Status:</strong> {{ booking.status }}</p>
+          <p><strong>Inicio:</strong> {{ booking.startsAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+          <p><strong>Fim:</strong> {{ booking.endsAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+          @if (booking.notes) {
+            <p><strong>Observacoes:</strong> {{ booking.notes }}</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>
